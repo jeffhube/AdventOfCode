@@ -1,8 +1,12 @@
 #!/usr/bin/dotnet run
 
+#:project ../../Common/Common.csproj
+
+using Common;
+
 int rowCount = 0;
 int columnCount = 0;
-HashSet<Coord> coords = [];
+HashSet<Vector2I> coords = [];
 while (Console.ReadLine() is string line)
 {
     foreach (var col in line.Select((x, col) => (x, col)).Where(x => x.x == '#').Select(x => x.col))
@@ -23,8 +27,8 @@ foreach (var first in coords)
             continue;
         }
 
-        int dx = second.Column - first.Column;
-        int dy = second.Row - first.Row;
+        int dx = second.Y - first.Y;
+        int dy = second.X - first.X;
 
         if (dx <= 0 || dy < 0)
         {
@@ -32,8 +36,8 @@ foreach (var first in coords)
         }
 
         if (
-            coords.Contains(new(second.Row + dx, second.Column - dy))
-            && coords.Contains(new(first.Row + dx, first.Column - dy))
+            coords.Contains(new(second.X + dx, second.Y - dy))
+            && coords.Contains(new(first.X + dx, first.Y - dy))
         )
         {
             count++;
@@ -41,5 +45,3 @@ foreach (var first in coords)
     }
 }
 Console.WriteLine(count);
-
-record Coord(int Row, int Column);
