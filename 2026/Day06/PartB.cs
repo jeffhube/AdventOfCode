@@ -1,5 +1,9 @@
 #!/usr/bin/dotnet run
 
+#:project ../../Common/Common.csproj
+
+using Common;
+
 Dictionary<int, Vector2I> coordsByLight = GetLightCoords();
 Vector2I targetPosition1 = new(47, 30);
 Vector2I targetPosition2 = new(29, 59);
@@ -110,17 +114,3 @@ Dictionary<int, Vector2I> GetLightCoords()
         return currentPaths;
     }
 }
-
-record Vector2I(int X, int Y)
-{
-    public Vector2I Transform(Matrix22I matrix) =>
-        new(matrix.XX * X + matrix.XY * Y, matrix.YX * X + matrix.YY * Y);
-
-    public static Vector2I operator +(Vector2I left, Vector2I right) =>
-        new(left.X + right.X, left.Y + right.Y);
-
-    public static Vector2I operator -(Vector2I left, Vector2I right) =>
-        new(left.X - right.X, left.Y - right.Y);
-};
-
-record Matrix22I(int XX, int XY, int YX, int YY);
